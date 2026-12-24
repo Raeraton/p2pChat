@@ -1,0 +1,11 @@
+/home/aron/coding/mixed/p2pChat/server/target/debug/build/hybrid-array/61544ecb91fac4e1/out/hybrid_array-61544ecb91fac4e1.d: /home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/lib.rs /home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/sizes.rs /home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/flatten.rs /home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/from_fn.rs /home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/iter.rs /home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/traits.rs /home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/../README.md
+
+/home/aron/coding/mixed/p2pChat/server/target/debug/build/hybrid-array/61544ecb91fac4e1/out/libhybrid_array-61544ecb91fac4e1.rmeta: /home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/lib.rs /home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/sizes.rs /home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/flatten.rs /home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/from_fn.rs /home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/iter.rs /home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/traits.rs /home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/../README.md
+
+/home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/lib.rs:
+/home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/sizes.rs:
+/home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/flatten.rs:
+/home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/from_fn.rs:
+/home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/iter.rs:
+/home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/traits.rs:
+/home/aron/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.16/src/../README.md:
