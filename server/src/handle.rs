@@ -120,17 +120,17 @@ fn handle_client_request(sock: &UdpSocket, addr: SocketAddr, msg: &[u8], databas
     let user = match database.get_user_by_addr(&addr){
         Ok(val) => val,
         Err(e) => {
-            eprintln!("error client request {} from {}", e.to_string(), addr.to_string());
+            eprintln!("error request get user by addr {} from {}", e.to_string(), addr.to_string());
             return;
         }
     };
 
     let connection = user.connection.as_ref().expect("handle client - connection must be some");
 
-    let nonce: [u8;12] = match msg.try_into() {
+    let nonce: [u8;12] = match msg[..12].try_into() {
         Ok(val) => val,
         Err(e) => {
-            eprintln!("error client request {} from {}", e.to_string(), addr.to_string());
+            eprintln!("error request try into nonce {} from {}", e.to_string(), addr.to_string());
             return;
         }
     };
@@ -156,7 +156,7 @@ fn handle_client_request(sock: &UdpSocket, addr: SocketAddr, msg: &[u8], databas
             handle_finish(sock, addr, &connection.encryption_key.clone(), database);
         }
         2 => { // list online users
-            handle_list_online(sock, addr, &request_body, &connection.encryption_key.clone(), database);
+            handle_list_online(sock, addr, &request_body[1..], &connection.encryption_key.clone(), database);
         }
         _ => {
             handle_error(sock, addr, String::from("wrong request type"), &connection.encryption_key);
@@ -198,6 +198,11 @@ fn handle_list_online(sock: &UdpSocket, addr: SocketAddr, msg: &[u8], encryption
     let mtu_safe_size= 8 * usize::from(msg[0]);
     let count_per_package = mtu_safe_size / 32;
 
+    if count_per_package == 0 {
+        handle_error(sock, addr, String::from("mtu is too small ") + &mtu_safe_size.to_string(), encryption_key);
+        return;
+    }
+
     let iterations = {
         let mut n = usernames.len() / count_per_package;
         if usernames.len() % count_per_package != 0 {
@@ -215,7 +220,7 @@ fn handle_list_online(sock: &UdpSocket, addr: SocketAddr, msg: &[u8], encryption
         for uname in &usernames[from..to]{
             to_send.extend_from_slice(uname);
         }
-        
+
         send_reply(sock, addr, &to_send, encryption_key);
     }
     

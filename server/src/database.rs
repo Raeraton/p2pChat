@@ -6,7 +6,7 @@ use crate::database::DatabaseError::NoUserLoggedInOnThisAddr;
 pub struct ConnectionInfo{
     pub addr: SocketAddr,
     pub encryption_key: [u8;32],
-    last_time_pinged: SystemTime
+    last_time_pinged: SystemTime,
 }
 
 impl ConnectionInfo{
@@ -43,10 +43,10 @@ impl User{
     }
 }
 
-pub struct Database{
+pub struct Database {
     users: Vec<User>,
     name_user_table: HashMap<String, usize>,
-    addr_user_table: HashMap<SocketAddr, usize>
+    addr_user_table: HashMap<SocketAddr, usize>,
 }
 
 impl Database {
@@ -68,6 +68,34 @@ impl Database {
                 return Err(DatabaseError::NoUserLoggedInOnThisAddr(*addr));
             }
         }
+    }
+
+    fn clean_up(&mut self){
+
+        let now = SystemTime::now();
+
+        let mut to_disconnect = Vec::new();
+
+        self.addr_user_table
+            .iter()
+            .for_each( |(_, index)|{
+
+                let c = self.users[*index].connection
+                    .as_ref()
+                    .expect("clean_up must be some if inside the addrmap");
+
+                if let Ok(dur) = now.duration_since(c.last_time_pinged) && dur.as_secs() > 10 {
+                    to_disconnect.push(c.addr);
+                }
+
+            } );
+        
+        to_disconnect.iter().for_each(|addr|{
+            let index = self.addr_user_table.remove(addr)
+                .expect("clean_up must be some if inside the addrmap");
+            self.users[index].connection = None;
+        });
+
     }
 
     pub fn register_user(&mut self, name: &[u8], passkey: [u8;32] ) -> Result<(), DatabaseError>{
